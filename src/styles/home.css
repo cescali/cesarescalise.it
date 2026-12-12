@@ -168,6 +168,8 @@
 .project-preview { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid rgb(var(--tone-line)); background: #17191c; }
 .project-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .3s ease; }
 .project-preview:hover img { transform: scale(1.025); }
+.project-preview--leo-vela { background: #fcfaf5; }
+.project-preview--leo-vela img { object-fit: contain; object-position: center; padding: 1.4rem; }
 .project-preview--cinquino { aspect-ratio: auto; }
 .project-preview--cinquino img { height: auto; }
 .project-preview--cinquino:hover img { transform: none; }
