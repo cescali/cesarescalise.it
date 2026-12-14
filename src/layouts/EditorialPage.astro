@@ -1,0 +1,43 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props {
+  title: string;
+  heading: string;
+  label: string;
+  description: string;
+  image: string;
+  schema: object;
+  bookCard?: boolean;
+  languageAlternates?: {lang: string; path: string}[];
+}
+const {heading, label, schema, bookCard = false, ...meta} = Astro.props;
+---
+<BaseLayout sectionMenu {...meta}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <header class="bg-gray-950 text-white py-10 sm:py-14 px-5">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-brand-300 text-sm font-semibold uppercase tracking-widest mb-3">{label}</p>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold">{heading}</h1>
+    </div>
+  </header>
+  <div class:list={["max-w-6xl mx-auto px-5", bookCard ? "py-6 lg:py-8" : "py-10 md:py-14"]}>
+    <div class:list={["grid md:grid-cols-3 items-start gap-9 lg:gap-16", { "book-detail-card": bookCard }]}>
+    <aside class="mx-auto w-full max-w-[18rem] md:max-w-none">
+      <slot name="art" />
+    </aside>
+    <article class="copy md:col-span-2 min-w-0 max-w-prose leading-relaxed">
+      <slot />
+    </article>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .copy :global(h2) { @apply font-display text-2xl sm:text-3xl font-bold mt-9 mb-3; }
+  .copy :global(p) { margin-bottom: 1rem; }
+  .copy :global(a) { text-decoration: underline; text-underline-offset: .25em; }
+  .copy :global(blockquote) { @apply border-l-2 border-brand-500 pl-5 font-display italic text-2xl my-6; }
+  .copy :global(details) { @apply border-t border-gray-300 py-4; }
+  .copy :global(summary) { @apply font-semibold cursor-pointer; }
+  .copy :global(details p) { margin: .75rem 0 0; }
+</style>

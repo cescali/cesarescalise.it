@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nemesisLanguageAlternates } from '../lib/bookEditions';
+const editions = [
+  { title: 'Progetto Nemesis', language: 'Italiano', cover: '/wordpress/wp-content/uploads/2026/10/Progetto_Nemesis_Kindle_Cover-663x1024.jpg' },
+  { title: 'Project Nemesis', language: 'English', cover: '/images/books/project-nemesis.webp' },
+];
+---
+<BaseLayout title="Libri ed edizioni" image={editions[0].cover}
+  description="I libri di Cesare Scalise. Scegli l’edizione italiana o inglese di Progetto Nemesis per leggere la trama e scoprire dove acquistare il romanzo.">
+  <header class="bg-gray-950 text-white py-10 px-5">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-brand-300 text-sm font-semibold uppercase tracking-widest mb-3">Bibliografia</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">I libri di Cesare Scalise</h1>
+      <a href="/cesare-scalise/" class="underline underline-offset-4">Conosci l’autore</a>
+    </div>
+  </header>
+  <section class="max-w-6xl mx-auto px-5 py-12">
+    <h2 class="font-display text-3xl font-bold mb-3">Progetto Nemesis</h2>
+    <p class="mb-8 max-w-2xl">Il primo thriller di Cesare Scalise segue Cole Vance sulle rotte del commercio marittimo. Scegli la lingua per leggere la trama e trovare il libro su Amazon.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      {editions.map((edition, i) => (
+        <a href={nemesisLanguageAlternates[i].path} lang={nemesisLanguageAlternates[i].lang}
+          class="flex items-center gap-5 p-4 sm:p-6 rounded-xl border border-gray-300 hover:shadow-lg transition-shadow">
+          <img src={edition.cover} class="w-1/3 rounded shadow-md" alt="" />
+          <div>
+            <p class="text-sm uppercase tracking-widest">{edition.language}</p>
+            <h3 class="font-display text-2xl font-bold my-3">{edition.title}</h3>
+            <span class="underline underline-offset-4">{i === 0 ? 'Trama e acquisto' : 'Synopsis and purchase'} →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

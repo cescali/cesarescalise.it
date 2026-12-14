@@ -1,0 +1,56 @@
+---
+import EditorialPage from '../layouts/EditorialPage.astro';
+import { getImage } from 'astro:assets';
+import madagascar from '../assets/cesare-scalise-madagascar.png';
+
+const { src: portrait } = await getImage({ src: madagascar, format: 'webp', quality: 90 });
+const description = 'Cesare Scalise racconta il percorso dallo sviluppo software al suo primo techno-thriller, Progetto Nemesis. Biografia, fotografie e intervista.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL('/cesare-scalise/', Astro.site).href,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': new URL('/#person', Astro.site).href,
+    name: 'Cesare Scalise',
+    url: new URL('/cesare-scalise/', Astro.site).href,
+    image: new URL(portrait, Astro.site).href,
+    jobTitle: ['Scrittore', 'Sviluppatore software'],
+  },
+};
+---
+<EditorialPage title="Biografia e intervista all’autore" heading="Cesare Scalise"
+  label="L’autore" image={portrait} {description} {schema}>
+  <div slot="art">
+    <div class="portrait rounded-xl shadow-lg">
+      <img src={portrait} width={madagascar.width} height={madagascar.height}
+        alt="Cesare Scalise con la macchina fotografica davanti alle formazioni di terra rossa del Madagascar" />
+    </div>
+    <a class="text-link mt-5" href="/cv/">Profilo professionale →</a>
+  </div>
+  <p class="text-xl">Scrivo software da oltre venticinque anni. Quando ho deciso di scrivere un romanzo, sono partito da una domanda che mi ero fatto da lettore.</p>
+  <blockquote>«E se provassi a scrivere io la storia che vorrei leggere?»</blockquote>
+  <p class="text-sm">Da <a href="/blog/progetto-nemesis-come-e-nato-il-mio-primo-romanzo/">Come è nato il mio primo romanzo</a></p>
+  <h2>Da lettore di thriller a scrittore</h2>
+  <p>Di Juan Cabrillo, il personaggio di Clive Cussler, e di Jack Reacher, creato da Lee Child, mi ha sempre colpito la capacità di prendere una decisione quando il tempo stringe. Scrivendo di Cole Vance, volevo raccontare anche il peso di quella decisione per chi deve prenderla.</p>
+  <p>Nel mio primo romanzo, <a href="/libri/">Progetto Nemesis</a>, Cole segue una pista che attraversa le rotte del commercio marittimo. Il mio lavoro nell’informatica mi ha aiutato a immaginare cosa potrebbe succedere a bordo di una nave se l’equipaggio non potesse più fidarsi degli strumenti di navigazione.</p>
+  <p>Il libro è disponibile anche in inglese con il titolo <a href="/libri/project-nemesis/" hreflang="en"><em lang="en">Project Nemesis</em></a>.</p>
+  <h2>L’intervista a Tra le Righe Magazine</h2>
+  <p>Nel primo numero della rivista, pubblicato il 1° novembre 2026, ho raccontato come scelgo quali dettagli tecnici tenere sulla pagina e quali lasciare fuori per dare spazio all’azione.</p>
+  <p><a href="/blog/progetto-nemesis-su-tra-le-righe-magazine/">Quando la tecnologia diventa una minaccia – l’intervista</a></p>
+  <h2>Appunti di viaggio</h2>
+  <p>Porto con me anche la macchina fotografica. Nelle <a href="/gallerie/">gallerie di viaggio</a> ho raccolto le foto scattate tra le Dolomiti, le rive del Nilo e le strade di New York.</p>
+</EditorialPage>
+
+<style>
+  /* Finestra di 368 × 460 px a partire da (340, 434) nella foto originale. */
+  .portrait { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+  .portrait img {
+    position: absolute;
+    max-width: none;
+    width: calc(100% * 1009 / 368);
+    height: auto;
+    left: calc(-100% * 340 / 368);
+    top: calc(-100% * 434 / 460);
+  }
+</style>

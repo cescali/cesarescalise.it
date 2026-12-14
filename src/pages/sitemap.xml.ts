@@ -26,6 +26,7 @@ export const GET: APIRoute = async () => {
       '/en/',
       '/blog/',
       '/gallerie/',
+      '/cesare-scalise/',
       '/libri/',
       '/libri/project-nemesis/',
       '/cv/',
