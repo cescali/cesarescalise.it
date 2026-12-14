@@ -42,6 +42,7 @@ const applications = [
   { href: 'https://meteo-piemonte.vercel.app/', label: 'Meteo Piemonte' },
 ];
 const currentPath = Astro.url.pathname;
+const pageTitle = home ? `Cesare Scalise — ${title}` : `${title} — Cesare Scalise`;
 const homePath = isEnglish ? '/en/' : '/';
 const pageAlternates = languageAlternates.length ? languageAlternates : [{ lang: 'it', path: '/' }, { lang: 'en', path: '/en/' }];
 const homeLabels: Record<string, string> = { 'Chi sono': 'About me', 'Libri': 'Books', 'Fotografia': 'Photography', 'Profilo': 'Profile', 'Progetti': 'Projects', 'Contatti': 'Contact', 'Meteo Piemonte': 'Piedmont Weather' };
@@ -60,7 +61,7 @@ if (isEnglish && !home) navLinks.forEach(link => {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{title} — Cesare Scalise</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     {languageAlternates.map(alternate => (
@@ -68,7 +69,7 @@ if (isEnglish && !home) navLinks.forEach(link => {
     ))}
     {languageAlternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(languageAlternates.find(a => a.lang === 'it')?.path ?? '/', Astro.site).href} />}
 
-    <meta property="og:title" content={`${title} — Cesare Scalise`} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL.href} />
@@ -80,7 +81,7 @@ if (isEnglish && !home) navLinks.forEach(link => {
     )}
     
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
-    <meta name="twitter:title" content={`${title} — Cesare Scalise`} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     {image && (
       <meta name="twitter:image" content={new URL(image, Astro.site).href} />
