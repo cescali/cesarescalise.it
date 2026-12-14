@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getFolderImages, thumbUrl, fullUrl } from '../../lib/cloudinary';
+import { getFolderImages, thumbUrl } from '../../lib/cloudinary';
+
+import { galleriesByPath, photoDescriptions } from '../../lib/galleryContent';
 
 const { slug } = Astro.params;
 if (!slug) return Astro.redirect('/gallerie/');
 
 const folderPath = decodeURIComponent(slug);
-const images    = await getFolderImages(folderPath);
+const content = galleriesByPath[folderPath];
+const images = await getFolderImages(folderPath);
 
 // Titolo dalla path: "my-trip" → "My Trip"
 const title = folderPath
@@ -14,7 +17,11 @@ const title = folderPath
   .replace(/\b\w/g, c => c.toUpperCase());
 ---
 
-<BaseLayout title={title}>
+<BaseLayout
+  title={content?.title ?? title}
+  description={content?.description ?? `Fotografie di viaggio di Cesare Scalise da ${title}.`}
+  image={images[0] && thumbUrl(images[0].public_id, 1200, 900)}
+>
 
   <div class="bg-gray-950 text-white py-16 px-5">
     <div class="max-w-6xl mx-auto">
@@ -24,6 +31,7 @@ const title = folderPath
       </a>
       <p class="text-brand-300 text-sm font-semibold uppercase tracking-widest mb-3">Galleria</p>
       <h1 class="font-display text-4xl sm:text-5xl font-bold mb-2">{title}</h1>
+      {content && <p class="mt-4 mb-3 max-w-2xl text-gray-300 leading-relaxed">{content.intro}</p>}
       <p class="text-gray-400">{images.length} foto</p>
     </div>
   </div>
@@ -40,12 +48,13 @@ const title = folderPath
               class="glightbox block rounded-xl overflow-hidden hover:opacity-95 transition-opacity shadow-md hover:shadow-xl"
               data-gallery="gallery-main"
               data-type="image"
-              data-title={img.display_name ?? img.public_id.split('/').pop()}
+              data-title={photoDescriptions[img.public_id] ?? img.display_name ?? img.public_id.split('/').pop()}
             >
               <img
                 src={thumbUrl(img.public_id, 800, 600)}
-                alt={`${title} — foto ${i + 1}`}
-                class="w-full object-cover"
+                width="800" height="600"
+                alt={photoDescriptions[img.public_id] ?? `${title} — foto ${i + 1}`}
+                class="w-full h-auto object-cover"
                 loading="lazy"
               />
             </a>

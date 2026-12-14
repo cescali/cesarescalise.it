@@ -6,14 +6,16 @@ import { getFolders } from '../../lib/cloudinary';
 const galleries = await getFolders();
 ---
 
-<BaseLayout title="Gallerie foto">
+<BaseLayout title="Fotografie di viaggio e gallerie fotografiche"
+  description="Sfoglia le fotografie di viaggio di Cesare Scalise in Madagascar, Sicilia, Thailandia, Egitto, Stati Uniti e sulle Dolomiti."
+  image={galleries[0]?.coverUrl}>
 
   <!-- Hero banner -->
   <div class="bg-gray-950 text-white py-7 px-5">
     <div class="max-w-6xl mx-auto">
       <p class="text-brand-300 text-sm font-semibold uppercase tracking-widest mb-3">Fotografia</p>
-      <h1 class="font-display text-4xl sm:text-5xl font-bold mb-3">Gallerie</h1>
-      <p class="text-gray-400 max-w-xl">Una raccolta di momenti catturati nel tempo.</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold mb-3">Fotografie di viaggio</h1>
+      <p class="text-gray-400 max-w-xl">Una feluca sul Nilo, una pista illuminata sulle Dolomiti, Manhattan vista dall’acqua. Ho raccolto le foto dei miei viaggi per luogo e anno. Scegli una galleria e apri le immagini a pieno schermo.</p>
     </div>
   </div>
 
