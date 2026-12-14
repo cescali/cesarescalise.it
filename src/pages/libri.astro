@@ -63,6 +63,10 @@ const books = page ? extractBooks(page.content.rendered) : [];
 
 const book = books.find(b => /progetto\s+nemesis/i.test(b.titleHtml));
 const cover = book?.coverSrc || '/wordpress/wp-content/uploads/2026/10/Progetto_Nemesis_Kindle_Cover-663x1024.jpg';
+const synopsis = book?.descriptionHtml.replace(
+  'Disponibile su Amazon in formato Kindle, Kindle Unlimited e copertina rigida.',
+  'Disponibile su Amazon in formato Kindle, in copertina flessibile (paperback) e in copertina rigida. Incluso in Kindle Unlimited.'
+);
 const amazon = book?.linkUrl || 'https://www.amazon.it/dp/B0HLXTBMK1';
 const bookSchema = {
   '@context': 'https://schema.org',
@@ -96,7 +100,7 @@ const bookSchema = {
   <p>Un romanzo di <a href="/cesare-scalise/">Cesare Scalise</a></p>
   <blockquote>Il nemico non deve affondare una nave. Gli basta prenderne il controllo.</blockquote>
   <h2>La trama</h2>
-  {book?.descriptionHtml ? <div class="wp-content" set:html={book.descriptionHtml} /> :
+  {synopsis ? <div class="wp-content" set:html={synopsis} /> :
     <p>Una serie di anomalie lungo le rotte commerciali porta Cole Vance sulle tracce di Nemesis, una rete clandestina in grado di infiltrarsi nei sistemi di navigazione delle navi civili.</p>}
   <h2>Chi è Cole Vance?</h2>
   <p>Riservato e abituato al pericolo, Cole decide in fretta. Ma quando in gioco ci sono gli equipaggi di navi civili, ogni scelta ha conseguenze per persone che non conosce.</p>
@@ -108,7 +112,7 @@ const bookSchema = {
   <details><summary>Serve conoscere l’informatica per seguire la storia?</summary>
     <p>No. Ho scelto di spiegare i passaggi tecnici attraverso le situazioni che Cole deve affrontare. Racconto le scelte di scrittura in <a href="/blog/progetto-nemesis-come-e-nato-il-mio-primo-romanzo/">Come è nato Progetto Nemesis</a>.</p></details>
   <details><summary>In quali formati posso leggerlo?</summary>
-    <p>Su <a href={amazon}>Amazon.it</a> trovi l’edizione Kindle e quella con copertina rigida. Puoi verificare anche la disponibilità su Kindle Unlimited.</p></details>
+    <p>Su <a href={amazon}>Amazon.it</a> puoi scegliere tra Kindle, copertina flessibile (paperback) e copertina rigida. Puoi verificare anche la disponibilità su Kindle Unlimited.</p></details>
   <details><summary>Esiste un’edizione inglese?</summary>
     <p>Sì, si intitola <a href="/libri/project-nemesis/" hreflang="en" lang="en">Project Nemesis</a>.</p></details>
   <p class="mt-8"><a href="/#libri">← Le due edizioni</a></p>

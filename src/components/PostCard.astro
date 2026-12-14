@@ -1,4 +1,5 @@
 ---
+import { postAttrs } from '../lib/responsiveImages';
 import type { WPPost } from '../lib/wordpress';
 import { formatDate, getFeaturedImage, stripHtml } from '../lib/wordpress';
 
@@ -16,7 +17,7 @@ const excerpt = stripHtml(post.excerpt.rendered).slice(0, 120);
     {image ? (
       <div class="relative aspect-[3/2] overflow-hidden bg-gray-100">
         <img
-          src={image}
+          src={image} {...postAttrs(image)}
           alt={post.title.rendered}
           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"

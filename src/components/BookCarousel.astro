@@ -1,4 +1,5 @@
 ---
+import { coverAttrs } from '../lib/responsiveImages';
 import ArrowIcon from './ArrowIcon.astro';
 interface Edition {
   id: string;
@@ -19,7 +20,12 @@ const en = lang === 'en';
 ---
 <section class="novel-carousel" aria-roledescription={en ? 'carousel' : 'carosello'} aria-label={en ? 'Nemesis: English and Italian editions' : 'Progetto Nemesis: edizioni italiana e inglese'} data-novel-carousel data-ui-lang={lang}>
   {editions.map((edition, index) => (
-    <img class:list={["hero-backdrop", { "is-active": index === 0 }]} data-backdrop src={edition.backdrop} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+    <picture>
+      <source media="(max-width: 639px)" srcset={`${edition.backdrop}-800.webp`} />
+      <img class:list={["hero-backdrop", { "is-active": index === 0 }]}
+        data-backdrop={edition.id} src={`${edition.backdrop}-1600.webp`}
+        alt="" aria-hidden="true" decoding="async" fetchpriority={index === 0 ? 'high' : 'low'} />
+    </picture>
   ))}
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-inner">
@@ -42,10 +48,10 @@ const en = lang === 'en';
             <div class="book-halo" aria-hidden="true"></div>
             <div class="book-format-scene">
               <div class="paperback-mockup">
-                <img src={edition.cover} alt={edition.language === 'it' ? `Copertina di ${edition.title} di Cesare Scalise` : `${edition.title} by Cesare Scalise — book cover`} width="663" height="1024" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+                <img src={edition.cover} {...coverAttrs(edition.cover)} alt={edition.language === 'it' ? `Copertina di ${edition.title} di Cesare Scalise` : `${edition.title} by Cesare Scalise — book cover`} width="663" height="1024" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
               </div>
               <div class="reader-mockup" aria-hidden="true">
-                <div class="reader-screen"><img src={edition.cover} alt="" width="663" height="1024" loading={index === 0 ? 'eager' : 'lazy'} /></div>
+                <div class="reader-screen"><img src={edition.cover} {...coverAttrs(edition.cover)} alt="" width="663" height="1024" loading={index === 0 ? 'eager' : 'lazy'} /></div>
                 <div class="reader-home"></div>
               </div>
             </div>
@@ -87,13 +93,13 @@ const en = lang === 'en';
         ['.hero-title', '--hero-title-height'],
         ['.hero-description', '--hero-description-height'],
       ];
-      rows.forEach(([selector, variable]) => {
-        const elements = Array.from(carousel!.querySelectorAll<HTMLElement>(selector));
-        elements.forEach(element => { element.style.minHeight = '0px'; });
-        const height = Math.max(...elements.map(element => Math.ceil(element.getBoundingClientRect().height)));
-        carousel!.style.setProperty(variable, `${height}px`);
-        elements.forEach(element => { element.style.removeProperty('min-height'); });
-      });
+      // Measure every row in one layout pass, then apply all sizes together.
+      const groups = rows.map(([selector]) => Array.from(carousel!.querySelectorAll<HTMLElement>(selector)));
+      const elements = groups.flat();
+      elements.forEach(el => { el.style.minHeight = '0px'; });
+      const heights = groups.map(group => Math.ceil(Math.max(0, ...group.map(el => el.getBoundingClientRect().height))));
+      rows.forEach(([, variable], i) => carousel!.style.setProperty(variable, `${heights[i]}px`));
+      elements.forEach(el => el.style.removeProperty('min-height'));
     }
     let measuredWidth = 0;
     new ResizeObserver(([entry]) => {
@@ -114,7 +120,7 @@ const en = lang === 'en';
     function showSlide(index: number, manual = false) {
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => { slide.hidden = i !== current; slide.inert = i !== current; slide.setAttribute('aria-hidden', String(i !== current)); });
-      backdrops.forEach((backdrop, i) => backdrop.classList.toggle('is-active', i === current));
+      backdrops.forEach(bg => bg.classList.toggle('is-active', slides[current].id === 'slide-' + bg.dataset.backdrop));
       selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
       if (manual) {
         paused = true;

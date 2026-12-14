@@ -1,10 +1,11 @@
 ---
+import { coverAttrs } from '../lib/responsiveImages';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookCarousel from './BookCarousel.astro';
 import ArrowIcon from './ArrowIcon.astro';
 import PostCard from './PostCard.astro';
 import GalleryCard from './GalleryCard.astro';
-import { getPosts, getPage, getFeaturedImage } from '../lib/wordpress';
+import { getPosts, getPage } from '../lib/wordpress';
 import { getFolders } from '../lib/cloudinary';
 import '../styles/home.css';
 
@@ -22,15 +23,11 @@ const galleries = galleryResult.status === 'fulfilled' ? galleryResult.value.sli
 const bookHtml = bookResult.status === 'fulfilled' ? bookResult.value?.content.rendered ?? '' : '';
 const italianCover = bookHtml.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1]
   ?? 'https://www.cesarescalise.it/wordpress/wp-content/uploads/2026/10/Progetto_Nemesis_Kindle_Cover-663x1024.jpg';
-const backdropPost = posts.find(post => post.slug.includes('una-nave-puo'));
-const backdrop = backdropPost ? getFeaturedImage(backdropPost) ?? '/images/books/project-nemesis.webp' : '/images/books/project-nemesis.webp';
-const englishBackdropPost = posts.find(post => post.slug.includes('cole-vance'));
-const englishBackdrop = englishBackdropPost ? getFeaturedImage(englishBackdropPost) ?? '/images/books/project-nemesis.webp' : '/images/books/project-nemesis.webp';
 const editions = [
-  { id: 'it', language: 'it', title: 'Progetto Nemesis', headline: 'Il nemico è già a bordo.', cover: italianCover, backdrop,
+  { id: 'it', language: 'it', title: 'Progetto Nemesis', headline: 'Il nemico è già a bordo.', cover: italianCover, backdrop: '/images/responsive/hero-it',
     description: 'Una minaccia invisibile. Le rotte del mondo. Una corsa contro il tempo tra spionaggio, sabotaggi navali e operazioni clandestine.',
     page: '/libri/', amazon: 'https://www.amazon.it/dp/B0HLXTBMK1', discover: 'Scopri il romanzo', buy: 'Acquista su Amazon' },
-  { id: 'en', language: 'en', title: 'Project Nemesis', headline: 'The enemy is already on board.', cover: '/images/books/project-nemesis.webp', backdrop: englishBackdrop,
+  { id: 'en', language: 'en', title: 'Project Nemesis', headline: 'The enemy is already on board.', cover: '/images/books/project-nemesis.webp', backdrop: '/images/responsive/hero-en',
     description: 'An invisible threat. The world’s shipping routes. A race against time through espionage, naval sabotage, and covert operations.',
     page: '/libri/project-nemesis/', amazon: 'https://www.amazon.com/dp/B0HNSMMM7J', discover: 'Discover the novel', buy: 'Buy on Amazon' },
 ];
@@ -74,7 +71,7 @@ const personSchema = {
       <div class="edition-grid">
         {editions.map(edition => (
           <article class="edition-card">
-            <a class="edition-cover" href={edition.page}><img src={edition.cover} alt={tr(`Copertina di ${edition.title}`, `${edition.title} book cover`)} width="663" height="1024" loading="lazy" /></a>
+            <a class="edition-cover" href={edition.page}><img src={edition.cover} {...coverAttrs(edition.cover)} alt={tr(`Copertina di ${edition.title}`, `${edition.title} book cover`)} width="663" height="1024" loading="lazy" /></a>
             <div><p class="eyebrow">{edition.language === 'it' ? tr('Edizione italiana', 'Italian edition') : tr('Edizione inglese', 'English edition')}</p><h3>{edition.title}</h3><p class="edition-tagline" lang={edition.language}>{edition.headline}</p><p>Spy · Action · Techno-thriller</p><a class="text-link" href={edition.page}>{edition.language === 'it' ? tr('Sinossi e dettagli', 'Synopsis (Italian)') : tr('Sinossi in inglese', 'Read the synopsis')} <ArrowIcon /></a><a class="edition-amazon" href={edition.amazon} target="_blank" rel="noopener noreferrer">{en ? (edition.language === 'it' ? 'Buy on Amazon.it (Italian edition)' : 'Buy on Amazon.com') : edition.buy} <ArrowIcon /></a></div>
           </article>
         ))}
