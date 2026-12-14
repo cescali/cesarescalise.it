@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getFolderImages, thumbUrl, fullUrl } from '../../lib/cloudinary';
 
 const { slug } = Astro.params;
-if (!slug) return Astro.redirect('/gallerie');
+if (!slug) return Astro.redirect('/gallerie/');
 
 const folderPath = decodeURIComponent(slug);
 const images    = await getFolderImages(folderPath);
@@ -18,7 +18,7 @@ const title = folderPath
 
   <div class="bg-gray-950 text-white py-16 px-5">
     <div class="max-w-6xl mx-auto">
-      <a href="/gallerie" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-brand-500 transition-colors mb-6 group">
+      <a href="/gallerie/" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-brand-500 transition-colors mb-6 group">
         <span class="group-hover:-translate-x-1 transition-transform inline-block">←</span>
         Tutte le gallerie
       </a>

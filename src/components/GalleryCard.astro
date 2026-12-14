@@ -9,7 +9,7 @@ const { gallery, lang = 'it' } = Astro.props;
 ---
 
 <a
-  href={`/gallerie/${encodeURIComponent(gallery.path)}`}
+  href={`/gallerie/${encodeURIComponent(gallery.path)}/`}
   class="group block relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-300"
 >
   <div class="aspect-[4/3] overflow-hidden bg-gray-900">
