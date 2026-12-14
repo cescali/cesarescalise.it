@@ -1,5 +1,6 @@
 ---
 import EditorialPage from '../layouts/EditorialPage.astro';
+const contactEmail = 'cesare.scalise@gmail.com';
 const portrait = '/images/cesare-scalise-madagascar.webp';
 const description = 'Cesare Scalise racconta il percorso dallo sviluppo software al suo primo techno-thriller, Progetto Nemesis. Biografia, fotografie e intervista.';
 const schema = {
@@ -37,6 +38,11 @@ const schema = {
   <p><a href="/blog/progetto-nemesis-su-tra-le-righe-magazine/">Quando la tecnologia diventa una minaccia – l’intervista</a></p>
   <h2>Appunti di viaggio</h2>
   <p>Porto con me anche la macchina fotografica. Nelle <a href="/gallerie/">gallerie di viaggio</a> ho raccolto le foto scattate tra le Dolomiti, le rive del Nilo e le strade di New York.</p>
+
+  <section id="contatti-autore" aria-labelledby="titolo-contatti" class="mt-10 border-t border-gray-300">
+    <h2 id="titolo-contatti">Contatti</h2>
+    <p>Per interviste, recensioni e collaborazioni puoi scrivermi a <a class="break-words" href={'mailto:' + contactEmail}>{contactEmail}</a>.</p>
+  </section>
 </EditorialPage>
 
 <style>
