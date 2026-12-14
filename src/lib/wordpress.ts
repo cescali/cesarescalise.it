@@ -132,6 +132,13 @@ export function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, '').trim();
 }
 
+const optimizedFeaturedImages: Record<string, string> = {
+  "https://www.cesarescalise.it/wordpress/wp-content/uploads/2026/11/Scena-thriller-con-Progetto-Nemesis.png": "/images/Scena-thriller-con-Progetto-Nemesis-opt.webp",
+  "https://www.cesarescalise.it/wordpress/wp-content/uploads/2026/11/intervistaMagazineTraLeRighe.png": "/images/intervistaMagazineTraLeRighe-opt.webp",
+  "https://www.cesarescalise.it/wordpress/wp-content/uploads/2026/12/cinquino-sprint-copertina.webp": "/images/cinquino-sprint-copertina-opt.webp"
+};
+
 export function getFeaturedImage(post: WPPost): string | null {
-  return post._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null;
+  const source = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+  return source ? (optimizedFeaturedImages[source] ?? source) : null;
 }
