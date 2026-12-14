@@ -1,9 +1,6 @@
 ---
 import EditorialPage from '../layouts/EditorialPage.astro';
-import { getImage } from 'astro:assets';
-import madagascar from '../assets/cesare-scalise-madagascar.png';
-
-const { src: portrait } = await getImage({ src: madagascar, format: 'webp', quality: 90 });
+const portrait = '/images/cesare-scalise-madagascar.webp';
 const description = 'Cesare Scalise racconta il percorso dallo sviluppo software al suo primo techno-thriller, Progetto Nemesis. Biografia, fotografie e intervista.';
 const schema = {
   '@context': 'https://schema.org',
@@ -23,7 +20,7 @@ const schema = {
   label="L’autore" image={portrait} {description} {schema}>
   <div slot="art">
     <div class="portrait rounded-xl shadow-lg">
-      <img src={portrait} width={madagascar.width} height={madagascar.height}
+      <img src={portrait} width="1009" height="1272"
         alt="Cesare Scalise con la macchina fotografica davanti alle formazioni di terra rossa del Madagascar" />
     </div>
     <a class="text-link mt-5" href="/cv/">Profilo professionale →</a>
