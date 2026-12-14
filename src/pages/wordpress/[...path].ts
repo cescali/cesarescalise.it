@@ -45,6 +45,16 @@ export const ALL: APIRoute = async ({ request, url }) => {
       if (!SKIP_RES_HEADERS.has(key.toLowerCase())) resHeaders.append(key, value);
     });
 
+    // Keep the legacy HTML frontend out of search, preserving WordPress service headers.
+    const servicePath = /^\/wordpress\/(?:wp-[^/]+|xmlrpc\.php)(?:\/|$)/i;
+    if (
+      !hasBody && upstream.status === 200 &&
+      /^text\/html(?:;|$)/i.test(resHeaders.get('content-type') ?? '') &&
+      !servicePath.test(url.pathname) && !url.searchParams.has('rest_route')
+    ) {
+      resHeaders.append('X-Robots-Tag', 'noindex');
+    }
+
     return new Response(upstream.body, {
       status: upstream.status,
       headers: resHeaders,
