@@ -6,7 +6,11 @@ const topics = /\b(nemesis|cole vance|thriller|spionaggio|espionage|romanzo|roma
 const exclude = /\b(android|videogioco|videogiochi|giochi|gioco|cinquino sprint|candywolf)\b/i;
 
 function xml(value: string) {
-  return stripHtml(value).replace(/&nbsp;/gi, ' ').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '')
+  return stripHtml(value)
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&hellip;/gi, '…')
+    .replace(/&rarr;/gi, '→')
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '')
     .replace(/&(?!(?:amp|lt|gt|quot|apos|#[1-9]\d{1,3});)/g, '&amp;')
     .replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
