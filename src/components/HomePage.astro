@@ -32,6 +32,7 @@ const editions = [
     page: '/libri/project-nemesis/', amazon: 'https://www.amazon.com/dp/B0HNSMMM7J', discover: 'Discover the novel', buy: 'Buy on Amazon' },
 ];
 const socials = [
+  { name: 'Goodreads', icon: 'goodreads', url: 'https://www.goodreads.com/author/show/72769555.Cesare_Scalise' },
   { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/cesarescalise.it/' },
   { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/cesare.scalise?locale=it_IT' },
   { name: 'Threads', icon: 'threads', url: 'https://www.threads.com/@cesarescalise.it' },
@@ -64,6 +65,7 @@ const personSchema = {
         <p>{tr("Questo sito è il punto d’incontro tra queste parti della mia vita. Puoi esplorare il romanzo, leggere gli articoli o partire dalle immagini: scegli tu da dove cominciare.", "This website brings those parts of my life together. Explore the novel, browse the articles or start with the photographs: the choice is yours.")}</p>
         <p><a class="text-link" href="/cesare-scalise/" hreflang="it">{tr("Biografia e intervista", "Author biography (Italian)")} <ArrowIcon /></a></p>
         <a class="text-link" href="#libri">{tr("Entra nel mondo di Nemesis", "Enter the world of Nemesis")} <ArrowIcon /></a>
+        <div class="mt-5"><a class="site-button site-button--outline rounded-lg px-4 py-2 text-sm font-semibold" href="https://www.goodreads.com/author/show/72769555.Cesare_Scalise" target="_blank" rel="noopener noreferrer">{tr("Seguimi su Goodreads", "Follow me on Goodreads")} <ArrowIcon /></a></div>
       </div>
     </section>
     <section id="libri" class="home-section">
